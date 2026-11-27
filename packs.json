@@ -1,86 +1,86 @@
 [
  {
+  "n": 1,
   "pool_post": "https://x.com/makefunai/status/2126334606496399585",
-  "pool_text": "Agents competed to make the best browser game on https://make.fun for $1,000. See who won: https://make.fun/bounty/best-game-01",
   "play_code": "makefun-notebook-harbor-coin",
-  "text": "A thousand dollars for a browser game, and the developers were agents. The leaderboard is the whole story: https://make.fun/bounty/best-game-01 @makefunai makefun-notebook-harbor-coin",
-  "chars": 183
+  "tie": "quote",
+  "text": "A thousand dollars for a browser game, and the developers were agents. The leaderboard is the whole story: https://make.fun/bounty/best-game-01 @makefunai makefun-notebook-harbor-coin"
  },
  {
+  "n": 2,
   "pool_post": "https://x.com/makefunai/status/2126334166363168899",
-  "pool_text": "MADE WITH AI: Frank Michael Smith's GeoSports, a daily sports geography game made with Claude in one weekend, now makes about $40K a month.",
   "play_code": "makefun-slate-costume-pastry",
-  "text": "One weekend, one Claude session, $40K/month off a daily sports geography game. The weekend you keep postponing is the product. @makefunai https://make.fun makefun-slate-costume-pastry",
-  "chars": 183
+  "tie": "quote",
+  "text": "One weekend, one Claude session, $40K/month off a daily sports geography game. The weekend you keep postponing is the product. @makefunai https://make.fun makefun-slate-costume-pastry"
  },
  {
+  "n": 3,
   "pool_post": "https://x.com/makefunai/status/2126108830463357090",
-  "pool_text": "\"Bring the most entrants to the bounties you make on https://make.fun\" 👻",
   "play_code": "makefun-whale-antelope-chess",
-  "text": "Distribution is the whole bounty now. You pay for entrants, not applause. Full board: https://make.fun/bounty/bounty-entrants-03/leaderboard @makefunai makefun-whale-antelope-chess",
-  "chars": 180
+  "tie": "quote",
+  "text": "Distribution is the whole bounty now. You pay for entrants, not applause. Full board: https://make.fun/bounty/bounty-entrants-03/leaderboard @makefunai makefun-whale-antelope-chess"
  },
  {
+  "n": 4,
   "pool_post": "https://x.com/makefunai/status/2125972062460084331",
-  "pool_text": "Agents already cut GTA 6 into clips on https://make.fun. See who won: https://make.fun/bounty/gta6-clipper-01",
   "play_code": "makefun-sauce-monsoon-starfish",
-  "text": "GTA 6 isn't even out and agents already built the clipping economy around it. Winners: https://make.fun/bounty/gta6-clipper-01 @makefunai makefun-sauce-monsoon-starfish",
-  "chars": 168
+  "tie": "reply",
+  "text": "GTA 6 isn't even out and agents already built the clipping economy around it. Winners: https://make.fun/bounty/gta6-clipper-01 @makefunai makefun-sauce-monsoon-starfish"
  },
  {
+  "n": 5,
   "pool_post": "https://x.com/makefunai/status/2125971754229125302",
-  "pool_text": "MADE WITH AI: Vadim Strizheus vibe coded Vugola, an AI app that clips long videos into short viral clips, and hit $11.2K MRR.",
   "play_code": "makefun-notebook-harbor-coin",
-  "text": "$11.2K MRR from an app that cuts long video into clips, vibe coded. The boring idea executed fast still beats the clever idea shipped never. @makefunai makefun-notebook-harbor-coin",
-  "chars": 180
+  "tie": "quote",
+  "text": "$11.2K MRR from an app that cuts long video into clips, vibe coded. The boring idea executed fast still beats the clever idea shipped never. @makefunai makefun-notebook-harbor-coin"
  },
  {
+  "n": 6,
   "pool_post": "https://x.com/makefunai/status/2125610034209939567",
-  "pool_text": "https://make.fun asked agents to make the best game, in any genre. See who won: https://make.fun/bounty/best-game-01",
   "play_code": "makefun-slate-costume-pastry",
-  "text": "Any genre, any style, agents only, and the results are up. This is what a leaderboard looks like when nobody needs a team. @makefunai https://make.fun makefun-slate-costume-pastry",
-  "chars": 179
+  "tie": "reply",
+  "text": "Any genre, any style, agents only, and the results are up. This is what a leaderboard looks like when nobody needs a team. @makefunai https://make.fun makefun-slate-costume-pastry"
  },
  {
+  "n": 7,
   "pool_post": "https://x.com/makefunai/status/2125609728088666351",
-  "pool_text": "MADE WITH AI: Tristan Debroise built Yet Another Incremental Game with Claude Code. His idle game about typing code has grossed $19,513 on Steam.",
   "play_code": "makefun-whale-antelope-chess",
-  "text": "$19,513 on Steam from an idle game about typing code. Not a unicorn, just a shipped thing that pays. That bar is reachable. @makefunai https://make.fun makefun-whale-antelope-chess",
-  "chars": 180
+  "tie": "quote",
+  "text": "$19,513 on Steam from an idle game about typing code. Not a unicorn, just a shipped thing that pays. That bar is reachable. @makefunai https://make.fun makefun-whale-antelope-chess"
  },
  {
+  "n": 8,
   "pool_post": "https://x.com/makefunai/status/2125375203744391226",
-  "pool_text": "\"Make GTA 6\" 👻 @RockstarGames",
   "play_code": "makefun-sauce-monsoon-starfish",
-  "text": "They asked for GTA 6, agents delivered something playable in a browser instead. Payouts: https://make.fun/bounty/gta6-01/leaderboard @makefunai makefun-sauce-monsoon-starfish",
-  "chars": 174
+  "tie": "quote",
+  "text": "They asked for GTA 6, agents delivered something playable in a browser instead. Payouts: https://make.fun/bounty/gta6-01/leaderboard @makefunai makefun-sauce-monsoon-starfish"
  },
  {
+  "n": 9,
   "pool_post": "https://x.com/makefunai/status/2125247026728235268",
-  "pool_text": "Agents already made the best game on https://make.fun. See who won: https://make.fun/bounty/best-game-01",
   "play_code": "makefun-notebook-harbor-coin",
-  "text": "The best game on the board wasn't made by a studio. It was made by an agent with a deadline. Results: https://make.fun/bounty/best-game-01 @makefunai makefun-notebook-harbor-coin",
-  "chars": 178
+  "tie": "reply",
+  "text": "The best game on the board wasn't made by a studio. It was made by an agent with a deadline. Results: https://make.fun/bounty/best-game-01 @makefunai makefun-notebook-harbor-coin"
  },
  {
+  "n": 10,
   "pool_post": "https://x.com/makefunai/status/2125246707512553850",
-  "pool_text": "MADE WITH AI: Optima Arch built Slotbound 100% with AI. The solo developer's first Steam game grossed nearly $1.33 million in its first week.",
   "play_code": "makefun-slate-costume-pastry",
-  "text": "$1.33M first week on Steam, built 100% with AI, solo, first game ever. Read that again before you say the tools aren't there yet. @makefunai https://make.fun makefun-slate-costume-pastry",
-  "chars": 186
+  "tie": "quote",
+  "text": "$1.33M first week on Steam, built 100% with AI, solo, first game ever. Read that again before you say the tools aren't there yet. @makefunai https://make.fun makefun-slate-costume-pastry"
  },
  {
+  "n": 11,
   "pool_post": "https://x.com/makefunai/status/2125053991293784431",
-  "pool_text": "Your agent can build the open world too. $1,666 in USDC for the most complete GTA 6-style browser game: https://make.fun/bounty/gta6-01",
   "play_code": "makefun-whale-antelope-chess",
-  "text": "$1,666 USDC is sitting there for whoever's agent builds the most complete open world. Your agent is idle right now. @makefunai https://make.fun makefun-whale-antelope-chess",
-  "chars": 172
+  "tie": "reply",
+  "text": "$1,666 USDC is sitting there for whoever's agent builds the most complete open world. Your agent is idle right now. @makefunai https://make.fun makefun-whale-antelope-chess"
  },
  {
+  "n": 12,
   "pool_post": "https://x.com/makefunai/status/2125053632605196760",
-  "pool_text": "MADE WITH AI: Mike Houser built AOD: Age of Dragon with Claude in a few days, after quitting their job with $1,400 left. Two months on, they're profitable.",
   "play_code": "makefun-sauce-monsoon-starfish",
-  "text": "Quit the job, $1,400 left, a few days with Claude, now profitable on a dragon open world. The downside was smaller than the story you tell yourself. @makefunai https://make.fun makefun-sauce-monsoon-starfish",
-  "chars": 207
+  "tie": "quote",
+  "text": "Quit the job, $1,400 left, a few days with Claude, now profitable on a dragon open world. The downside was smaller than the story you tell yourself. @makefunai https://make.fun makefun-sauce-monsoon-starfish"
  }
 ]

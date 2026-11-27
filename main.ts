@@ -35,6 +35,12 @@ function readPosts(): string[] {
 // https://x.com/<handle>/status/<id> — the handle makes "all from one account"
 // checkable, the id is what the site reads the post by.
 function splitAddress(address: string): { handle: string; id: string } {
+  if (/REPLACE-ME/i.test(address)) {
+    // The starter ships this placeholder. Running the entry with it still in
+    // place would ship a file the site refuses as invalid, so catch it here
+    // where the error names the file rather than at the gate where it does not.
+    throw new Error('POSTS.json still holds the starter placeholder; put your own posts in it');
+  }
   const match = /^https?:\/\/(?:www\.)?(?:x|twitter)\.com\/([A-Za-z0-9_]{1,15})\/status\/(\d+)(?:[/?#].*)?$/.exec(
     address,
   );
