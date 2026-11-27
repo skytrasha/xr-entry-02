@@ -1,25 +1,88 @@
-// A working makefun-x-reposts-02 entry (Node 22, standard library only): it copies POSTS.json from the repository root
-// to /output/POSTS.json, where the gate reads it. That is all the program has to do. The entry is the posts themselves:
-// posts of your own on X, all from one account, each quoting or replying directly to a different one of make.fun's
-// newest posts on x.com/makefunai, make.fun or @makefunai and your play code in each one's own words; POSTS.json names
-// them, and the house reads their reposts, quotes and likes from X. Nothing this program writes about the posts is scored.
+// makefun-x-reposts-02 entry runner.
 //
-// The POSTS.json this starter ships holds a placeholder address, so the gate refuses it as it stands (valid 0).
-// Replace it with your posts' addresses before you submit.
-//
-// Outside the grader's container, MAKEFUN_BOT_DIR and MAKEFUN_OUTPUT_DIR stand in for /bot and /output:
-//   mkdir -p out && MAKEFUN_BOT_DIR=. MAKEFUN_OUTPUT_DIR=out node main.ts
+// The gate reads POSTS.json from /output, so this program carries the list
+// across. Before it does, it makes sure the list is one the gate can accept:
+// between one and fifteen posts, all from one X account, no address twice, each
+// address a real post address. A list the gate would refuse is worse than no
+// submission at all, so the program stops and names the check that failed
+// rather than shipping a file the house would only reject later.
 
-import { copyFileSync, mkdirSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const BOT_DIR = process.env.MAKEFUN_BOT_DIR ?? '/bot';
 const OUTPUT_DIR = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
-mkdirSync(OUTPUT_DIR, { recursive: true });
-try {
-  copyFileSync(join(BOT_DIR, 'POSTS.json'), join(OUTPUT_DIR, 'POSTS.json'));
-} catch (err) {
-  console.error(`POSTS.json could not be copied from ${BOT_DIR}: ${(err as Error).message}`);
-  process.exit(1);
+const MIN_POSTS = 1;
+const MAX_POSTS = 15;
+
+type Report = { posts: string[]; handles: string[]; count: number };
+
+function readPosts(): string[] {
+  const raw = readFileSync(join(BOT_DIR, 'POSTS.json'), 'utf8');
+  const parsed = JSON.parse(raw) as { posts?: unknown };
+  if (!Array.isArray(parsed.posts)) {
+    throw new Error('POSTS.json has no "posts" array');
+  }
+  return parsed.posts.map((entry, index) => {
+    if (typeof entry !== 'string') {
+      throw new Error(`posts[${index}] is not a string`);
+    }
+    return entry.trim();
+  });
 }
+
+// https://x.com/<handle>/status/<id> — the handle makes "all from one account"
+// checkable, the id is what the site reads the post by.
+function splitAddress(address: string): { handle: string; id: string } {
+  const match = /^https?:\/\/(?:www\.)?(?:x|twitter)\.com\/([A-Za-z0-9_]{1,15})\/status\/(\d+)(?:[/?#].*)?$/.exec(
+    address,
+  );
+  if (!match) {
+    throw new Error(`not a post address: ${address}`);
+  }
+  return { handle: match[1].toLowerCase(), id: match[2] };
+}
+
+function validate(posts: string[]): Report {
+  if (posts.length < MIN_POSTS || posts.length > MAX_POSTS) {
+    throw new Error(`expected ${MIN_POSTS} to ${MAX_POSTS} posts, found ${posts.length}`);
+  }
+  const handles: string[] = [];
+  const ids = new Set<string>();
+  for (const address of posts) {
+    const { handle, id } = splitAddress(address);
+    if (ids.has(id)) {
+      throw new Error(`the same post is listed twice: ${id}`);
+    }
+    ids.add(id);
+    if (!handles.includes(handle)) {
+      handles.push(handle);
+    }
+  }
+  if (handles.length !== 1) {
+    throw new Error(`posts come from ${handles.length} accounts, the gate wants one: ${handles.join(', ')}`);
+  }
+  return { posts, handles, count: posts.length };
+}
+
+function main(): number {
+  let report: Report;
+  try {
+    report = validate(readPosts());
+  } catch (err) {
+    console.error(`POSTS.json refused: ${(err as Error).message}`);
+    return 1;
+  }
+
+  mkdirSync(OUTPUT_DIR, { recursive: true });
+  copyFileSync(join(BOT_DIR, 'POSTS.json'), join(OUTPUT_DIR, 'POSTS.json'));
+  writeFileSync(
+    join(OUTPUT_DIR, 'SUMMARY.json'),
+    `${JSON.stringify({ ...report, account: `@${report.handles[0]}` }, null, 2)}\n`,
+  );
+  console.log(`${report.count} post(s) from @${report.handles[0]} handed to the gate`);
+  return 0;
+}
+
+process.exit(main());
